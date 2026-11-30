@@ -45,6 +45,13 @@ Youden analyses estimate and evaluate cutoffs in the same sample, with values at
 
 Obtain participant data through the respective cohorts' approved access procedures. The code has no reuse license assigned yet; the authors should select one before public release. This package does not grant rights to cohort data.
 
+## License
+
+The analysis code is distributed under the MIT License.
+Participant-level data are not included and remain subject to the access requirements of the respective cohorts.
+
+If you use this code in your research, please cite the associated publication.
+
 Repository: https://github.com/colorfulbrain/ptau217_cutoff_cohort-wide_vs_stratum-specific
 
 
