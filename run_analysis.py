@@ -1869,7 +1869,7 @@ def draw(ax, results, xlabel, title, is_auc=False):
     ax.tick_params(axis='x', labelsize=12)
     for spine in ['top', 'right']:
         ax.spines[spine].set_visible(False)
-draw(ax1, acc_results, 'Δ Accuracy, percentage points', 'A. Classification Cross-Validated Accuracy')
+draw(ax1, acc_results, 'Δ Accuracy, percentage points', 'A. Difference in Cross-Validated Accuracy')
 draw(ax2, auc_results, 'Δ AUC', 'B. Discrimination (Incremental AUC)', is_auc=True)
 for factor in factors:
     ax2.text(1.04, centers[factor], factor, transform=ax2.get_yaxis_transform(), rotation=90, va='center', ha='center', fontsize=14, fontweight='bold', style='italic', clip_on=False)
