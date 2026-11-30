@@ -1,32 +1,50 @@
 # ptau217_cutoff_cohort-wide_vs_stratum-specific
 assess whether stratum-specific ptau217 cutoff would improve identification of beta-amyloid positivity
 
-# Plasma p-tau217 cutoff stratification analyses
+Code for *Cohort-Wide vs Stratum-Specific Plasma p-tau217 Cutoffs for Detecting Amyloid PET Positivity*.
 
-Analysis code for **Cohort-Wide vs Stratum-Specific Plasma p-tau217 Cutoffs for Detecting Amyloid PET Positivity**.
+## Contents
+
+- `analysis.ipynb`: analyses, Table 1, eTables 1–6 and Figures 1–4.
+- `run_analysis.py`: the same code in script form.
+- `DATA_DICTIONARY.md`: input files and coding.
+- `requirements.txt`: package dependencies.
+- `environment_report.py`: records versions from the environment used to run the analyses.
+
+Raw-data cleaning and participant-level data are not included. The notebook starts with prepared analytic CSV files. This release follows the author-provided notebook reported to run under Python 3.7.4; the exact package versions were not provided. Do not interpret requirements.txt as a tested environment lockfile.
 
 ## Run
 
-Use Python 3.10 or 3.11 in a separate environment:
+Place the seven input CSV files in `data/` and start Jupyter from this repository directory. Open `analysis.ipynb`, restart the kernel and run all cells in order. Alternatively:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python run_analysis.py
 ```
 
-Alternatively open `analysis.ipynb` with Jupyter from the repository root and run all cells in order. The script and notebook contain the same analysis cells. Provide all seven CSV files described in DATA_DICTIONARY.md. Override the default paths using PTAU217_DATA_DIR and PTAU217_OUTPUT_DIR environment variables. Generated tables and figures go to outputs/. Analyses use 2000 bootstrap samples and can take substantial time. Arial is requested for figures; if unavailable Matplotlib may substitute another font.
+Use a separate environment. On Python 3.7, reuse the working study environment where possible. The dependency ranges also permit newer environments, which have not been validated against participant-level data. Results are written to `outputs/`. Bootstrap analyses can take considerable time. Arial is used for plotting when installed.
 
-## Statistical definitions
+Set `PTAU217_DATA_DIR` and `PTAU217_OUTPUT_DIR` to override the default folders. Preserve analytic row order, strata, biomarker precision and missing APOE values. These affect reproducibility. After running in the intended environment, record the versions:
 
-- Single cutoff: negative-group 90th percentile; positive if concentration > cutoff. Stratum cutoffs fall back to the cohort-wide training cutoff with fewer than 10 negative training observations.
-- Accuracy: five repeats of PET-stratified 10-fold CV, paired within factor-complete samples. Bootstrap uses fixed, repeat-averaged person-level correctness; no refitting.
-- Incremental AUC: mean OOF probabilities per participant, compared with measured biomarker concentration. Fixed-score bootstrap CIs are conditional approximations.
-- Dual cutoffs: positive-group 10th and negative-group 90th percentiles; inclusive gray-zone bounds. Paired exact McNemar comparisons use the same factor-complete participants.
-- Gray-zone stability: resample people, refit bounds, retain original strata. Frequencies are descriptive, not hypothesis-test P values. Legacy reversed stratum bounds classify the entire stratum as indeterminate; this did not occur in original-sample reported strata.
-- Youden sensitivity analysis is in-sample, with >= cutoff classification, highest tied maximizing threshold, and a minimum of 50 observations and both PET classes per stratum. It is not cross-validated.
-- eTable 1 describes subgroup performance under cohort-wide thresholds. eTable 2 contains fixed-cutoff apparent accuracy. eTable 6 distinguishes whole BMI-cohort baseline accuracy from factor-specific paired baseline accuracy.
+```bash
+python environment_report.py
+python -m pip freeze > requirements-lock.txt
+```
 
+Check the generated lockfile for local paths or private package URLs before sharing it. No historical version lockfile is supplied because the original package versions are unknown.
+
+## Methods
+
+Single cutoffs target 90% specificity using the negative-group 90th percentile; values strictly above the cutoff are positive. Accuracy uses five repeats of stratified 10-fold cross-validation. Accuracy CIs resample participants' fixed repeat-averaged correctness values, without refitting. Incremental AUC compares mean out-of-fold logistic probabilities with measured p-tau217 concentrations; its bootstrap also holds scores fixed.
+
+Dual cutoffs use the positive-group 10th percentile and negative-group 90th percentile, with both boundaries included in the gray zone. Exact McNemar tests compare paired membership within the same factor-complete sample. Bootstrap stability reestimates bounds while retaining strata; frequencies are descriptive. Reversed stratum bounds retain the source implementation's all-indeterminate rule.
+
+Youden analyses estimate and evaluate cutoffs in the same sample, with values at or above the cutoff positive. They are not cross-validated. Exploratory DeLong results and bootstrap tail measures are retained for provenance; they are not primary inferential results. eTable 6 distinguishes whole BMI-cohort accuracy from the factor-specific paired baseline accuracy.
+
+## Data and reuse
+
+Obtain participant data through the respective cohorts' approved access procedures. The code has no reuse license assigned yet; the authors should select one before public release. This package does not grant rights to cohort data.
+
+Repository: https://github.com/colorfulbrain/ptau217_cutoff_cohort-wide_vs_stratum-specific
 
 
